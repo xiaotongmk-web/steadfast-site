@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none';" />
+  <meta name="referrer" content="no-referrer" />
   <title>STEADFAST — Privacy Policy / 隐私政策</title>
   <meta name="description" content="STEADFAST is local-first with zero accounts, zero ads, and zero third-party tracking. Read how your data stays on your iPhone." />
   <style>
@@ -15,6 +17,18 @@
       --ink-3: #67665E;
       --accent: #1F4A3C;
       --accent-wash: #E7EFEA;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --canvas: #111311;
+        --surface: #191C19;
+        --hairline: #2B302B;
+        --ink: #F2EFE9;
+        --ink-2: #A6A59D;
+        --ink-3: #8C8D85;
+        --accent: #6EA68E;
+        --accent-wash: #1E2E27;
+      }
     }
     * { box-sizing: border-box; }
     body {

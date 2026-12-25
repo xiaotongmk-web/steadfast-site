@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none';" />
+  <meta name="referrer" content="no-referrer" />
   <title>STEADFAST — Support &amp; FAQ / 支持与常见问题</title>
   <meta name="description" content="Help and troubleshooting for STEADFAST on iOS: Shortcuts Pause Automation, focus alerts, subscriptions, restore purchases, and data export." />
   <style>
@@ -15,6 +17,18 @@
       --ink-2: #595A55;
       --ink-3: #67665E;
       --accent: #1F4A3C;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --canvas: #111311;
+        --surface: #191C19;
+        --subtle: #222622;
+        --hairline: #2B302B;
+        --ink: #F2EFE9;
+        --ink-2: #A6A59D;
+        --ink-3: #8C8D85;
+        --accent: #6EA68E;
+      }
     }
     * { box-sizing: border-box; }
     body {
