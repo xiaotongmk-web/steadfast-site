@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STEADFAST — Support &amp; FAQ / 支持与常见问题</title>
+  <meta name="description" content="Help and troubleshooting for STEADFAST on iOS: Shortcuts Pause Automation, focus alerts, subscriptions, restore purchases, and data export." />
+  <style>
+    :root {
+      --canvas: #F6F4EF;
+      --surface: #FFFFFF;
+      --subtle: #EFECE5;
+      --hairline: #E4DFD4;
+      --ink: #181A17;
+      --ink-2: #595A55;
+      --ink-3: #67665E;
+      --accent: #1F4A3C;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Segoe UI", sans-serif;
+      background: var(--canvas); color: var(--ink); line-height: 1.65; margin: 0; padding: 32px 20px 64px;
+      -webkit-font-smoothing: antialiased;
+    }
+    main {
+      max-width: 720px; margin: 0 auto; background: var(--surface);
+      border: 1px solid var(--hairline); border-radius: 16px; padding: 36px 32px;
+    }
+    nav {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; padding-bottom: 18px; border-bottom: 1px solid var(--hairline); margin-bottom: 24px;
+    }
+    a { color: var(--accent); text-decoration: none; font-size: 14px; font-weight: 500; }
+    a:hover { text-decoration: underline; }
+    .lang-switch { font-size: 13px; color: var(--ink-3); }
+    h1 { font-family: "New York", Georgia, serif; font-weight: 500; font-size: 32px; margin: 0 0 8px; line-height: 1.15; }
+    h2 { font-size: 16px; margin: 24px 0 6px; color: var(--accent); }
+    p, li { font-size: 15px; color: var(--ink-2); margin: 0 0 10px; }
+    ol { padding-left: 20px; margin: 4px 0 12px; }
+    code { background: var(--subtle); color: var(--ink); padding: 2px 6px; border-radius: 6px; font-size: 13px; }
+    hr.section-split { border: 0; border-top: 1px solid var(--hairline); margin: 40px 0 32px; }
+    footer {
+      margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--hairline);
+      font-size: 13px; color: var(--ink-3); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+    }
+    @media (max-width: 560px) { main { padding: 24px 20px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <nav>
+      <a href="index.html">&larr; STEADFAST Home</a>
+      <div class="lang-switch">
+        <a href="#en">English</a> · <a href="#zh-hans">简体中文</a> · <a href="privacy.html">Privacy</a>
+      </div>
+    </nav>
+
+    <section id="en" lang="en">
+      <h1>Support &amp; FAQ</h1>
+
+      <h2>How do I trigger Urge Pause before opening a distracting app?</h2>
+      <p>STEADFAST V1 does not claim or require Apple's restricted Screen Time entitlement. Set up automatic breathing friction in 60 seconds using Apple Shortcuts:</p>
+      <ol>
+        <li>Open <strong>Shortcuts</strong> &rarr; <strong>Automation</strong> &rarr; <strong>+</strong>.</li>
+        <li>Choose <strong>App</strong> &rarr; select Instagram, TikTok, or X &rarr; pick <strong>Is Opened</strong> and <strong>Run Immediately</strong>.</li>
+        <li>Add action <strong>Open URLs</strong> and enter <code>steadfast://pause</code>.</li>
+      </ol>
+
+      <h2>Why didn't I receive a notification when my Focus Block finished?</h2>
+      <p>If you skipped the optional morning reminder during onboarding, notification permission hasn't been requested yet. Open the <strong>Focus</strong> tab and tap <strong>Enable completion alert</strong> below the pre-flight tip, or allow notifications in iPhone <strong>Settings &rarr; Notifications &rarr; STEADFAST</strong>.</p>
+
+      <h2>How do I cancel or manage my subscription?</h2>
+      <p>Open iPhone <strong>Settings</strong> &rarr; tap your Apple Account name &rarr; <strong>Subscriptions</strong> &rarr; <strong>STEADFAST</strong>. You can also tap <em>Manage Subscription in App Store</em> inside STEADFAST's Settings screen. Subscriptions renew automatically unless canceled at least 24 hours before the current period ends.</p>
+
+      <h2>How do I restore purchases on a new iPhone?</h2>
+      <p>Open STEADFAST &rarr; <strong>Settings</strong> &rarr; <strong>Restore Purchases</strong> while signed into the same Apple Account used for the original purchase.</p>
+
+      <h2>How do I export or delete my data?</h2>
+      <p>Open <strong>Settings &rarr; Privacy &amp; Data</strong>. JSON and CSV exports and permanent local deletion are available on both Free and Plus plans.</p>
+
+      <h2>How do I report a bug or send feedback?</h2>
+      <p id="support-contact-en">Open <strong>Settings &rarr; About &rarr; Send Beta Feedback</strong> inside STEADFAST (or use the TestFlight screenshot feedback sheet). Nothing is uploaded automatically—you can inspect every line before sharing. A monitored public support email address will be published on this page prior to general App Store release.</p>
+    </section>
+
+    <hr class="section-split" />
+
+    <section id="zh-hans" lang="zh-Hans">
+      <h1>支持与常见问题</h1>
+
+      <h2>如何在打开让人分心的 App 前自动触发「冲动暂停」？</h2>
+      <p>V1 不依赖受限的 Screen Time 授权，可通过苹果自带「快捷指令」实现：</p>
+      <ol>
+        <li>打开<strong>快捷指令</strong> &rarr; <strong>自动化</strong> &rarr; <strong>+</strong>。</li>
+        <li>选择 <strong>App</strong> &rarr; 勾选社交/短视频应用 &rarr; 选择<strong>已打开</strong>与<strong>立即运行</strong>。</li>
+        <li>添加操作<strong>打开 URL</strong>，粘贴 <code>steadfast://pause</code>。</li>
+      </ol>
+
+      <h2>为什么专注倒计时结束时没有收到提醒？</h2>
+      <p>如果你在首次引导时跳过了晨间提醒，系统尚未请求通知权限。请进入<strong>专注</strong>标签页，点击提示下方的<strong>开启专注完成提醒</strong>，或前往 iPhone <strong>设置 &rarr; 通知 &rarr; STEADFAST</strong> 开启权限。</p>
+
+      <h2>如何管理或取消订阅？</h2>
+      <p>前往 iPhone <strong>设置</strong> &rarr; 点击顶部 Apple 账户 &rarr; <strong>订阅</strong> &rarr; <strong>STEADFAST</strong>，也可在应用内<strong>设置 &rarr; 在 App Store 中管理订阅</strong>操作。除非在当前周期结束前至少 24 小时取消，否则将自动续订。</p>
+
+      <h2>如何在新设备上恢复购买？</h2>
+      <p>登录购买时使用的同一个 Apple 账户，在应用内点击<strong>设置 &rarr; 恢复购买</strong>即可。</p>
+
+      <h2>如何导出或删除本地数据？</h2>
+      <p>前往<strong>设置 &rarr; 隐私与数据</strong>。免费版与 Plus 版均可随时导出 JSON/CSV 或永久清除全部本地数据。</p>
+
+      <h2>如何反馈问题？</h2>
+      <p id="support-contact-zh">请打开应用内<strong>设置 &rarr; 发送 Beta 反馈</strong>（或通过 TestFlight 截图反馈）。系统不会自动上传任何个人数据。正式上架 App Store 前，本页将补充公开的支持邮箱地址。</p>
+    </section>
+
+    <footer>
+      <span>© 2026 STEADFAST</span>
+      <div>
+        <a href="privacy.html">Privacy Policy</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms (Apple EULA)</a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

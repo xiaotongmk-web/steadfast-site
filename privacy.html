@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STEADFAST — Privacy Policy / 隐私政策</title>
+  <meta name="description" content="STEADFAST is local-first with zero accounts, zero ads, and zero third-party tracking. Read how your data stays on your iPhone." />
+  <style>
+    :root {
+      --canvas: #F6F4EF;
+      --surface: #FFFFFF;
+      --hairline: #E4DFD4;
+      --ink: #181A17;
+      --ink-2: #595A55;
+      --ink-3: #67665E;
+      --accent: #1F4A3C;
+      --accent-wash: #E7EFEA;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Segoe UI", sans-serif;
+      background: var(--canvas); color: var(--ink); line-height: 1.65; margin: 0; padding: 32px 20px 64px;
+      -webkit-font-smoothing: antialiased;
+    }
+    main {
+      max-width: 720px; margin: 0 auto; background: var(--surface);
+      border: 1px solid var(--hairline); border-radius: 16px; padding: 36px 32px;
+    }
+    nav {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; padding-bottom: 18px; border-bottom: 1px solid var(--hairline); margin-bottom: 24px;
+    }
+    a { color: var(--accent); text-decoration: none; font-size: 14px; font-weight: 500; }
+    a:hover { text-decoration: underline; }
+    .lang-switch { font-size: 13px; color: var(--ink-3); }
+    h1 { font-family: "New York", Georgia, serif; font-weight: 500; font-size: 32px; margin: 0 0 6px; line-height: 1.15; }
+    h2 { font-size: 16px; margin: 24px 0 6px; color: var(--accent); }
+    .meta { font-size: 13px; color: var(--ink-3); margin-bottom: 20px; }
+    p, li { font-size: 15px; color: var(--ink-2); margin: 0 0 10px; }
+    ul { padding-left: 20px; margin: 4px 0 12px; }
+    code { background: #EFECE5; color: var(--ink); padding: 2px 6px; border-radius: 6px; font-size: 13px; }
+    .callout {
+      background: var(--accent-wash); border: 1px solid var(--hairline);
+      border-radius: 12px; padding: 14px 16px; margin: 16px 0 20px;
+    }
+    .callout p { color: var(--ink); margin: 0; font-size: 14px; }
+    hr.section-split { border: 0; border-top: 1px solid var(--hairline); margin: 40px 0 32px; }
+    footer {
+      margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--hairline);
+      font-size: 13px; color: var(--ink-3); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+    }
+    @media (max-width: 560px) { main { padding: 24px 20px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <nav>
+      <a href="index.html">&larr; STEADFAST Home</a>
+      <div class="lang-switch">
+        <a href="#en">English</a> · <a href="#zh-hans">简体中文</a> · <a href="support.html">Support</a>
+      </div>
+    </nav>
+
+    <section id="en" lang="en">
+      <h1>Privacy Policy</h1>
+      <div class="meta">Effective Date: December 25, 2026 · App: STEADFAST: The Art of Self-Mastery (iOS 17+)</div>
+
+      <div class="callout">
+        <p><strong>Summary:</strong> No account required. No ads. No third-party tracking. Your goals, habits, focus sessions, urge logs, coping plans, and reflections stay on your iPhone.</p>
+      </div>
+
+      <h2>1. Local-First Data Storage</h2>
+      <p>All records you create—including anchor goals, keystone routines, habit logs, focus session records, urge logs, coping plans, evening reflections, and preferences—are stored solely inside your device's encrypted app container using Apple SwiftData and <code>UserDefaults</code> (declared in our App Privacy Manifest under Apple required-reason API <code>CA92.1</code> for app functionality and preferences).</p>
+
+      <h2>2. Zero Third-Party Tracking or Analytics</h2>
+      <p>STEADFAST includes no advertising SDKs, no IDFA collection, no cross-app tracking (<code>NSPrivacyTracking = false</code>), and no third-party behavioral analytics frameworks. Our App Store Privacy Nutrition Label is declared accurately as <strong>Data Not Collected</strong>.</p>
+
+      <h2>3. No Cloud AI Upload</h2>
+      <p>Insights, weekly rules, and consistency calculations run deterministically on your device. Sensitive personal behavior and free-text reflections are never uploaded to external servers or AI providers.</p>
+
+      <h2>4. Purchases &amp; Subscriptions</h2>
+      <p>Optional subscriptions and lifetime purchases are processed exclusively by Apple through StoreKit 2 and the App Store. STEADFAST never sees or stores your payment method, card number, or billing address. See Apple's <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Standard EULA</a> and <a href="https://www.apple.com/legal/privacy/">Apple Privacy Policy</a>.</p>
+
+      <h2>5. Notifications &amp; Screen Time</h2>
+      <p>Optional morning, evening, and focus-completion reminders are scheduled locally on your iPhone via Apple's <code>UserNotifications</code> framework with zero push server. V1 does not enable automatic app locking; it provides a local Apple Shortcuts automation link (<code>steadfast://pause</code>). If a future release enables Apple Screen Time (<code>FamilyControls</code>) with your explicit consent, app tokens remain strictly inside Apple's system frameworks.</p>
+
+      <h2>6. User-Initiated Beta Feedback</h2>
+      <p>If you choose to use <strong>Settings &rarr; About &rarr; Send Beta Feedback</strong>, nothing is transmitted automatically. You can preview the entire message before copying or sharing it via the iOS share sheet. Technical fields are limited to app version/build, iOS version, coarse device model, language code, appearance setting, and membership tier. Optional anonymous aggregate usage counts are <strong>off by default</strong> and never include goal titles, habit names, urge notes, or reflection text.</p>
+
+      <h2>7. Export &amp; Permanent Deletion</h2>
+      <p>You can export all your records as JSON or CSV, or permanently erase all local data anytime in <strong>Settings &rarr; Privacy &amp; Data</strong>—even on the free plan. Uninstalling the app also deletes local data. App Store subscriptions are managed separately in <strong>Settings &rarr; Apple Account &rarr; Subscriptions</strong>.</p>
+
+      <h2>8. Changes &amp; Contact</h2>
+      <p>If future features require collecting or syncing data off-device, this policy and the App Store Privacy Nutrition Label will be updated before release and any off-device feature will require clear opt-in consent.</p>
+      <p id="contact-en">During private beta testing, submit privacy questions through <strong>TestFlight feedback</strong> or the app's <strong>Settings &rarr; Send Beta Feedback</strong> share sheet. A monitored public support email address will be published on this page prior to general App Store release.</p>
+    </section>
+
+    <hr class="section-split" />
+
+    <section id="zh-hans" lang="zh-Hans">
+      <h1>隐私政策</h1>
+      <div class="meta">生效日期：2026 年 12 月 25 日 · 应用：STEADFAST（iOS 17+）</div>
+
+      <div class="callout">
+        <p><strong>核心承诺：</strong>无需注册账号、无广告、无第三方追踪。你的目标、习惯、专注记录、冲动日志、应对计划与晚间复盘全部仅保存在你的 iPhone 本地。</p>
+      </div>
+
+      <h2>1. 本地优先存储</h2>
+      <p>你创建的所有记录均通过 Apple SwiftData 与 <code>UserDefaults</code>（已在隐私清单中按 Apple 要求声明为 <code>CA92.1</code> 应用偏好设置用途）保存在设备加密沙盒内，不上传至任何自有服务器。</p>
+
+      <h2>2. 零追踪与零第三方统计</h2>
+      <p>STEADFAST 不包含任何广告 SDK、不读取 IDFA、不进行跨应用追踪（<code>NSPrivacyTracking = false</code>），也不集成第三方行为统计框架。App Store 隐私营养标签如实声明为<strong>“不收集数据”（Data Not Collected）</strong>。</p>
+
+      <h2>3. 无云端 AI 上传</h2>
+      <p>所有趋势统计、一致性计算与每周建议均在设备本地确定性计算完成，绝不将你的行为记录或复盘原文发送给任何外部 AI 服务。</p>
+
+      <h2>4. 订阅与购买</h2>
+      <p>可选订阅与终身买断均由 Apple 通过 StoreKit 2 处理，STEADFAST 不会获取或存储你的银行卡号或账单地址。相关条款参见 <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple 标准最终用户许可协议</a> 与 <a href="https://www.apple.com/legal/privacy/">Apple 隐私政策</a>。</p>
+
+      <h2>5. 通知与屏幕使用时间</h2>
+      <p>晨间、晚间及专注完成提醒全部通过本地 <code>UserNotifications</code> 调度，不依赖推送服务器。V1 未启用系统级自动锁屏应用功能，仅提供本地苹果快捷指令链接（<code>steadfast://pause</code>）。</p>
+
+      <h2>6. 用户主动发起的 Beta 反馈</h2>
+      <p>在<strong>设置 &rarr; 发送 Beta 反馈</strong>中，应用不会自动上传任何信息。你可以完整预览内容后再手动复制或通过系统分享发出。附带的聚合使用次数汇总默认<strong>关闭</strong>，且绝不包含目标名称、习惯名称、备注或复盘原文。</p>
+
+      <h2>7. 导出与彻底删除</h2>
+      <p>免费版与 Plus 版用户均可随时在<strong>设置 &rarr; 隐私与数据</strong>中导出 JSON/CSV 归档，或一键永久清除全部本地数据。卸载应用同样会删除本地数据。</p>
+
+      <h2>8. 联系方式</h2>
+      <p id="contact-zh">在内测阶段，请通过 <strong>TestFlight 反馈</strong> 或应用内<strong>设置 &rarr; 发送 Beta 反馈</strong>联系我们。正式上架 App Store 前，本页将补充公开的支持邮箱地址。</p>
+    </section>
+
+    <footer>
+      <span>© 2026 STEADFAST</span>
+      <div>
+        <a href="support.html">Support</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms (Apple EULA)</a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

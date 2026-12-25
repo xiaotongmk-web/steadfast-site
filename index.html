@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STEADFAST — The Art of Self-Mastery</title>
+  <meta name="description" content="A calm, private iOS discipline studio combining deep focus blocks, flexible routines, and evidence-backed If–Then coping plans. Zero accounts. Zero ads." />
+  <style>
+    :root {
+      --canvas: #F6F4EF;
+      --surface: #FFFFFF;
+      --subtle: #EFECE5;
+      --hairline: #E4DFD4;
+      --ink: #181A17;
+      --ink-2: #595A55;
+      --ink-3: #67665E;
+      --accent: #1F4A3C;
+      --accent-wash: #E7EFEA;
+      --amber: #9B4622;
+      --amber-wash: #F6EBE5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Segoe UI", sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 28px 20px 64px; }
+    nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-bottom: 24px; border-bottom: 1px solid var(--hairline);
+    }
+    .brand { font-size: 13px; letter-spacing: 0.22em; font-weight: 700; color: var(--accent); text-decoration: none; }
+    .nav-links { display: flex; gap: 20px; font-size: 14px; }
+    .nav-links a { color: var(--ink-2); text-decoration: none; }
+    .nav-links a:hover { color: var(--accent); }
+    .hero { padding: 56px 0 40px; max-width: 680px; }
+    .eyebrow { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3); font-weight: 600; }
+    h1 {
+      font-family: "New York", Georgia, serif;
+      font-size: clamp(36px, 6vw, 54px);
+      line-height: 1.08;
+      font-weight: 500;
+      margin: 12px 0 18px;
+    }
+    h2 {
+      font-family: "New York", Georgia, serif;
+      font-size: 28px; font-weight: 500; margin: 0 0 8px;
+    }
+    .lead { font-size: 18px; color: var(--ink-2); margin: 0 0 28px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-block; padding: 13px 22px; border-radius: 10px;
+      font-size: 15px; font-weight: 600; text-decoration: none; cursor: pointer; border: none;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-secondary { background: var(--surface); color: var(--ink); border: 1px solid var(--hairline); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 40px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--hairline);
+      border-radius: 16px; padding: 24px;
+    }
+    .card h3 { font-size: 16px; margin: 0 0 8px; color: var(--accent); }
+    .card p { font-size: 14px; color: var(--ink-2); margin: 0; }
+    .tool { margin-top: 48px; }
+    .tool label { display: block; font-size: 12px; font-weight: 600; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.08em; margin: 14px 0 6px; }
+    .tool select, .tool input {
+      width: 100%; padding: 11px 12px; border-radius: 10px;
+      border: 1px solid var(--hairline); background: var(--canvas); color: var(--ink);
+      font-size: 15px;
+    }
+    .output {
+      margin-top: 18px; padding: 18px; border-radius: 12px;
+      background: var(--accent-wash); border: 1px solid var(--hairline);
+      font-family: "New York", Georgia, serif; font-size: 20px; color: var(--accent);
+    }
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-top: 16px; }
+    .price-val { font-size: 24px; font-weight: 600; font-variant-numeric: tabular-nums; margin: 6px 0 2px; }
+    .muted { font-size: 13px; color: var(--ink-2); }
+    footer {
+      margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--hairline);
+      font-size: 13px; color: var(--ink-3); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+    }
+    footer a { color: var(--ink-2); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="index.html">STEADFAST</a>
+      <div class="nav-links">
+        <a href="#generator">If–Then Tool</a>
+        <a href="#pricing">Pricing</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="eyebrow">iOS 17+ · Local-First · Zero Account</div>
+      <h1>The art of keeping your own word.</h1>
+      <p class="lead">Hard blockers make you resent your phone. Streak apps punish one bad day. STEADFAST closes the loop—connecting deep focus blocks, flexible routines, and evidence-backed If–Then coping plans in one calm studio.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#generator">Build an If–Then Plan</a>
+        <a class="btn btn-secondary" href="support.html">How It Works Without Blocking</a>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h3>Urge Pause</h3>
+        <p>Take a 10-second breathing pause when impulse hits. Identify the cue—boredom, stress, avoidance, fatigue—and launch your matched plan immediately.</p>
+      </div>
+      <div class="card">
+        <h3>Wall-Clock Focus</h3>
+        <p>25, 50, or 90-minute focus blocks and open-ended Flow mode tied directly to your anchor goal. Accurate even after backgrounding or locking your phone.</p>
+      </div>
+      <div class="card">
+        <h3>Private by Default</h3>
+        <p>No login, no ads, no third-party tracking SDKs, and zero behavioral data uploaded to cloud AI. Export JSON/CSV or wipe everything anytime for free.</p>
+      </div>
+    </section>
+
+    <section id="generator" class="tool card">
+      <div class="eyebrow">Free Companion Tool</div>
+      <h2>If–Then Coping Plan Generator</h2>
+      <p class="muted">Pre-committing to a concrete cue-response plan outperforms vague willpower goals. Create yours below—100% locally in your browser.</p>
+
+      <label for="cue">Cue</label>
+      <select id="cue" onchange="applyCueTemplate()">
+        <option value="avoidance">Avoidance (delaying a hard task)</option>
+        <option value="boredom">Boredom (reaching for feeds between tasks)</option>
+        <option value="stress">Stress (overwhelmed by messages)</option>
+        <option value="fatigue">Fatigue (afternoon energy dip)</option>
+        <option value="habit">Habit Loop (picking up phone in bed)</option>
+      </select>
+
+      <label for="trigger">If…</label>
+      <input id="trigger" type="text" oninput="updatePlan()" value="I hesitate before starting a hard task" />
+
+      <label for="action">Then I will…</label>
+      <input id="action" type="text" oninput="updatePlan()" value="write the first rough sentence for 5 minutes" />
+
+      <div id="planOutput" class="output">“If I hesitate before starting a hard task, then I will write the first rough sentence for 5 minutes.”</div>
+      <div style="margin-top: 12px;">
+        <button class="btn btn-secondary" onclick="copyPlan(this)">Copy rule</button>
+      </div>
+    </section>
+
+    <section id="pricing" style="margin-top: 48px;">
+      <div class="eyebrow">Transparent Pricing</div>
+      <h2>Generous core free forever.</h2>
+      <p class="muted">Free includes 1 Anchor Goal, 3 Keystone Routines, unlimited 25m/50m/5m focus blocks, 3 If–Then plans, Urge Pause (14-day history), and Evening Reflection. Upgrade optionally for unlimited plans, 90m/Flow timers, Protected Rest Days, and 30/90-day insights.</p>
+      <div class="pricing-grid">
+        <div class="card">
+          <div class="eyebrow">Annual · 14-Day Trial</div>
+          <div class="price-val">$39.99 / yr</div>
+          <div class="muted">14-day free trial for eligible new subscribers, then renews yearly unless canceled in Apple Account settings.</div>
+        </div>
+        <div class="card">
+          <div class="eyebrow">Monthly</div>
+          <div class="price-val">$6.99 / mo</div>
+          <div class="muted">Flexible monthly billing. Cancel anytime with zero lock-in.</div>
+        </div>
+        <div class="card">
+          <div class="eyebrow">Lifetime</div>
+          <div class="price-val">$89.99</div>
+          <div class="muted">One-time purchase. Permanent Plus access, no renewals.</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 STEADFAST</span>
+      <div style="display:flex; gap:18px;">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="support.html">Support</a>
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms (Apple EULA)</a>
+      </div>
+    </footer>
+  </div>
+  <script>
+    const TPLS = {
+      avoidance: ["I hesitate before starting a hard task", "write the first rough sentence for 5 minutes"],
+      boredom: ["I reach for a feed between tasks", "stand up, drink water, and look outside for 2 minutes"],
+      stress: ["messages pile up and I feel scattered", "take 6 slow breaths and write one priority on paper"],
+      fatigue: ["my focus drops in the afternoon", "take a 10-minute walk without headphones"],
+      habit: ["I pick up my phone in bed", "place it face down across the room and read 10 pages"]
+    };
+    function applyCueTemplate() {
+      const pair = TPLS[document.getElementById('cue').value];
+      document.getElementById('trigger').value = pair[0];
+      document.getElementById('action').value = pair[1];
+      updatePlan();
+    }
+    function updatePlan() {
+      const t = document.getElementById('trigger').value.trim() || '...';
+      const a = document.getElementById('action').value.trim() || '...';
+      document.getElementById('planOutput').textContent = `“If ${t}, then I will ${a}.”`;
+    }
+    function copyPlan(btn) {
+      const txt = document.getElementById('planOutput').textContent;
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+      btn.textContent = 'Copied';
+      setTimeout(() => { btn.textContent = 'Copy rule'; }, 1500);
+    }
+  </script>
+</body>
+</html>
