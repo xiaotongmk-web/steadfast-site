@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-Hans">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none';" />
   <meta name="referrer" content="no-referrer" />
-  <title>STEADFAST — The Art of Self-Mastery / 笃行</title>
-  <meta name="description" content="A calm, private iOS discipline studio combining deep focus blocks, flexible routines, and evidence-backed If–Then coping plans. Zero accounts. Zero ads." />
+  <title>STEADFAST 笃行 — 立即开始冲动暂停与深度专注</title>
+  <meta name="description" content="Try the 10-second Urge Pause, wall-clock focus timer, and If–Then coping plan generator right in your browser. Zero account, zero ads, 100% local." />
   <style>
     :root {
       --canvas: #F6F4EF;
@@ -21,6 +21,7 @@
       --on-accent: #FFFFFF;
       --amber: #9B4622;
       --amber-wash: #F6EBE5;
+      --success: #2E6A4F;
     }
     @media (prefers-color-scheme: dark) {
       :root {
@@ -36,234 +37,604 @@
         --on-accent: #0E1612;
         --amber: #D68158;
         --amber-wash: #31221B;
+        --success: #73B391;
       }
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       background: var(--canvas);
       color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Segoe UI", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Segoe UI", sans-serif;
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
-    .wrap { max-width: 880px; margin: 0 auto; padding: 28px 20px 72px; }
+    .wrap { max-width: 880px; margin: 0 auto; padding: 24px 20px 72px; }
     nav {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-      gap: 14px; padding-bottom: 20px; border-bottom: 1px solid var(--hairline);
+      gap: 12px; padding-bottom: 18px; border-bottom: 1px solid var(--hairline);
     }
-    .brand { font-size: 13px; font-weight: 700; letter-spacing: 0.22em; color: var(--ink); text-decoration: none; }
-    .nav-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .brand { font-size: 13px; font-weight: 700; letter-spacing: 0.2em; color: var(--ink); text-decoration: none; }
+    .nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
     .nav-links a { color: var(--ink-2); text-decoration: none; font-size: 14px; font-weight: 500; }
     .nav-links a:hover, .nav-links a:focus-visible { color: var(--accent); text-decoration: underline; }
-    .hero { padding: 56px 0 40px; }
+    .lang-btn {
+      background: var(--surface); border: 1px solid var(--hairline); color: var(--ink);
+      border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .hero { padding: 44px 0 28px; }
     .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
     h1 {
       font-family: "New York", Georgia, "Songti SC", serif; font-weight: 500;
-      font-size: clamp(34px, 6vw, 52px); line-height: 1.08; margin: 12px 0 18px; letter-spacing: -0.02em;
+      font-size: clamp(32px, 6vw, 48px); line-height: 1.1; margin: 10px 0 14px; letter-spacing: -0.02em;
     }
-    h2 { font-family: "New York", Georgia, "Songti SC", serif; font-weight: 500; font-size: 28px; margin: 0 0 10px; line-height: 1.2; }
-    .lead { font-size: 18px; color: var(--ink-2); max-width: 650px; margin: 0 0 28px; }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    h2 { font-family: "New York", Georgia, "Songti SC", serif; font-weight: 500; font-size: 26px; margin: 0 0 8px; line-height: 1.25; }
+    .lead { font-size: 17px; color: var(--ink-2); max-width: 660px; margin: 0 0 22px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
     .btn {
-      display: inline-block; padding: 12px 20px; border-radius: 10px; font-size: 14px;
-      font-weight: 600; text-decoration: none; border: 1px solid transparent; cursor: pointer;
-      min-height: 44px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 12px 20px; border-radius: 10px; font-size: 14px; font-weight: 600;
+      text-decoration: none; border: 1px solid transparent; cursor: pointer; min-height: 44px;
+      font-family: inherit;
     }
     .btn:focus-visible, select:focus-visible, input:focus-visible {
       outline: 2px solid var(--accent); outline-offset: 2px;
     }
     .btn-primary { background: var(--accent); color: var(--on-accent); }
+    .btn-amber { background: var(--amber-wash); color: var(--amber); border-color: rgba(155, 70, 34, 0.2); }
     .btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--hairline); }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 36px 0; }
+    .btn-subtle { background: var(--subtle); color: var(--ink); }
     .card {
-      background: var(--surface); border: 1px solid var(--hairline); border-radius: 14px; padding: 22px;
+      background: var(--surface); border: 1px solid var(--hairline); border-radius: 16px; padding: 24px;
     }
+    .studio { margin: 12px 0 40px; }
+    .tabs {
+      display: inline-flex; background: var(--subtle); border-radius: 10px; padding: 4px; gap: 4px;
+      margin-bottom: 20px; flex-wrap: wrap;
+    }
+    .tab-btn {
+      border: 0; background: transparent; color: var(--ink-2); font-size: 14px; font-weight: 600;
+      padding: 9px 16px; border-radius: 8px; cursor: pointer; font-family: inherit; min-height: 40px;
+    }
+    .tab-btn.active { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,0.06); }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .center-stage { text-align: center; padding: 12px 0 8px; }
+    .breath-ring {
+      width: 176px; height: 176px; margin: 12px auto 20px; border-radius: 50%;
+      background: var(--amber-wash); border: 2px solid var(--amber);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      transition: transform 3.8s ease-in-out;
+    }
+    .breath-ring.expand { transform: scale(1.09); }
+    .clock-num {
+      font-size: 48px; font-weight: 300; font-variant-numeric: tabular-nums; line-height: 1;
+      letter-spacing: -0.02em;
+    }
+    .focus-clock {
+      font-size: clamp(54px, 12vw, 72px); font-weight: 300; font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em; margin: 10px 0 16px;
+    }
+    .cue-label { font-size: 13px; color: var(--ink-2); margin-top: 6px; font-weight: 500; }
+    .chip-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 14px 0; }
+    .chip {
+      border: 1px solid var(--hairline); background: var(--subtle); color: var(--ink-2);
+      border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 600; cursor: pointer;
+      font-family: inherit; min-height: 36px;
+    }
+    .chip.active { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+    .chip.amber.active { background: var(--amber-wash); color: var(--amber); border-color: var(--amber); }
+    .result-box {
+      margin: 18px 0; padding: 18px; border-radius: 12px;
+      background: var(--accent-wash); border: 1px solid var(--hairline);
+      font-family: "New York", Georgia, "Songti SC", serif; font-size: 19px; color: var(--accent);
+      text-align: left;
+    }
+    .status-note {
+      font-size: 13px; color: var(--success); margin-top: 10px; min-height: 20px; font-weight: 500;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 20px 0; }
     .card h3 { margin: 0 0 8px; font-size: 16px; font-weight: 600; }
     .card p { margin: 0; font-size: 14px; color: var(--ink-2); }
-    .tool { margin-top: 40px; }
-    .tool label { display: block; font-size: 12px; font-weight: 600; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.08em; margin: 14px 0 6px; }
-    .tool select, .tool input {
+    label { display: block; font-size: 12px; font-weight: 600; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.08em; margin: 12px 0 6px; }
+    select, input[type="text"] {
       width: 100%; padding: 11px 12px; border-radius: 10px;
       border: 1px solid var(--hairline); background: var(--canvas); color: var(--ink);
-      font-size: 15px;
+      font-size: 15px; font-family: inherit;
     }
-    .output {
-      margin-top: 18px; padding: 18px; border-radius: 12px;
-      background: var(--accent-wash); border: 1px solid var(--hairline);
-      font-family: "New York", Georgia, "Songti SC", serif; font-size: 20px; color: var(--accent);
+    .steps { counter-reset: s; list-style: none; padding: 0; margin: 16px 0 0; }
+    .steps li {
+      counter-increment: s; position: relative; padding: 10px 0 10px 38px;
+      border-bottom: 1px solid var(--hairline); font-size: 14px; color: var(--ink-2);
     }
+    .steps li:last-child { border-bottom: 0; }
+    .steps li::before {
+      content: counter(s); position: absolute; left: 0; top: 11px;
+      width: 24px; height: 24px; border-radius: 50%; background: var(--accent-wash);
+      color: var(--accent); font-size: 12px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .code-row {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      background: var(--canvas); border: 1px solid var(--hairline); border-radius: 10px;
+      padding: 10px 14px; margin-top: 12px;
+    }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; color: var(--ink); }
     .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-top: 16px; }
     .price-val { font-size: 24px; font-weight: 600; font-variant-numeric: tabular-nums; margin: 6px 0 2px; }
     .muted { font-size: 13px; color: var(--ink-2); }
-    .zh-divider { margin: 64px 0 0; padding-top: 48px; border-top: 1px solid var(--hairline); }
+    .honesty-box {
+      margin-top: 16px; padding: 12px 14px; border-radius: 10px;
+      background: var(--amber-wash); color: var(--amber); font-size: 13px;
+    }
+    .beta-banner {
+      margin-top: 40px; padding: 28px 24px; border-radius: 16px;
+      background: var(--accent-wash); border: 1px solid var(--hairline);
+    }
+    .stats-line { font-size: 13px; color: var(--ink-3); font-variant-numeric: tabular-nums; margin-top: 12px; }
     .skip-link {
       position: absolute; left: -9999px; top: 0; background: var(--accent); color: var(--on-accent);
       padding: 10px 14px; z-index: 10; border-radius: 0 0 8px 0; font-size: 13px;
     }
     .skip-link:focus { left: 0; }
     footer {
-      margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--hairline);
+      margin-top: 56px; padding-top: 22px; border-top: 1px solid var(--hairline);
       font-size: 13px; color: var(--ink-3); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
     }
     footer a { color: var(--ink-2); text-decoration: none; }
     footer a:hover { text-decoration: underline; }
     @media (max-width: 600px) {
-      .hero { padding: 36px 0 28px; }
+      .hero { padding: 30px 0 20px; }
       .card { padding: 18px; }
+      .breath-ring { width: 156px; height: 156px; }
     }
   </style>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#studio">Jump to interactive tool</a>
   <div class="wrap">
     <header>
       <nav aria-label="Primary navigation">
         <a class="brand" href="index.html">STEADFAST</a>
         <div class="nav-links">
-          <a href="#generator">If–Then Tool</a>
-          <a href="#pricing">Pricing</a>
-          <a href="support.html">Support</a>
-          <a href="privacy.html">Privacy</a>
-          <a href="#zh" lang="zh-Hans">中文</a>
+          <a href="#studio" data-en="Try Now" data-zh="立即体验">立即体验</a>
+          <a href="#iphone-setup" data-en="iPhone Setup" data-zh="截断手机设置">截断手机设置</a>
+          <a href="#pricing" data-en="Pricing" data-zh="价格">价格</a>
+          <a href="support.html" data-en="Support" data-zh="支持">支持</a>
+          <a href="privacy.html" data-en="Privacy" data-zh="隐私">隐私</a>
+          <button type="button" id="langToggle" class="lang-btn" onclick="toggleLang()">EN</button>
         </div>
       </nav>
     </header>
 
-    <main id="main">
+    <main>
       <section class="hero">
-        <div class="eyebrow">iOS 17+ · Local-First · Zero Account</div>
-        <h1>The art of keeping your own word.</h1>
-        <p class="lead">Hard blockers make you resent your phone. Streak apps punish one bad day. STEADFAST closes the loop—connecting deep focus blocks, flexible routines, and evidence-backed If–Then coping plans in one calm studio.</p>
+        <div class="eyebrow" data-en="Live Web Companion · Zero Account · 100% Local" data-zh="网页版立即可用 · 无需账号 · 纯本机运行">网页版立即可用 · 无需账号 · 纯本机运行</div>
+        <h1 data-en="Pause the scroll right now." data-zh="现在就能开始：截断刷屏，守住专注。">现在就能开始：截断刷屏，守住专注。</h1>
+        <p class="lead" data-en="Do not wait for an App Store download to try it. Run a real 10-second Urge Pause or a wall-clock Focus Block right here in your browser, then set up the iPhone Shortcuts trigger below." data-zh="不用等上架也能立刻体验：就在这个页面里直接跑一次真实的 10 秒呼吸暂停或 25 分钟深度专注，并照着下方 3 步把 iPhone 的快捷指令拦截配好。">不用等上架也能立刻体验：就在这个页面里直接跑一次真实的 10 秒呼吸暂停或 25 分钟深度专注，并照着下方 3 步把 iPhone 的快捷指令拦截配好。</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="#generator">Build an If–Then Plan</a>
-          <a class="btn btn-secondary" href="support.html">How It Works Without Blocking</a>
+          <button type="button" class="btn btn-amber" onclick="openAndStartPause()" data-en="Start 10s Urge Pause" data-zh="开始 10 秒冲动暂停">开始 10 秒冲动暂停</button>
+          <button type="button" class="btn btn-primary" onclick="switchTab('focus')" data-en="Start Focus Block" data-zh="开始深度专注">开始深度专注</button>
+          <a class="btn btn-secondary" href="mailto:xiaotongmk@gmail.com?subject=STEADFAST%20iOS%20Beta" data-en="Join iOS Beta" data-zh="申请 iOS 内测">申请 iOS 内测</a>
         </div>
       </section>
 
-      <section class="grid" aria-label="Core capabilities">
-        <article class="card">
-          <h3>Urge Pause</h3>
-          <p>Take a 10-second breathing pause when impulse hits. Identify the cue—boredom, stress, avoidance, fatigue—and launch your matched plan immediately.</p>
-        </article>
-        <article class="card">
-          <h3>Wall-Clock Focus</h3>
-          <p>25, 50, or 90-minute focus blocks and open-ended Flow mode tied directly to your anchor goal. Accurate even after backgrounding or locking your phone.</p>
-        </article>
-        <article class="card">
-          <h3>Private by Default</h3>
-          <p>No login, no ads, no third-party tracking SDKs, and zero behavioral data uploaded to cloud AI. Export JSON/CSV or wipe everything anytime for free.</p>
-        </article>
-      </section>
-
-      <section id="generator" class="tool card" aria-labelledby="generator-title">
-        <div class="eyebrow">Free Companion Tool</div>
-        <h2 id="generator-title">If–Then Coping Plan Generator</h2>
-        <p class="muted">Pre-committing to a concrete cue-response plan outperforms vague willpower goals. Create yours below—100% locally in your browser.</p>
-
-        <label for="cue">Cue</label>
-        <select id="cue" onchange="applyCueTemplate()">
-          <option value="avoidance">Avoidance (delaying a hard task)</option>
-          <option value="boredom">Boredom (reaching for feeds between tasks)</option>
-          <option value="stress">Stress (overwhelmed by messages)</option>
-          <option value="fatigue">Fatigue (afternoon energy dip)</option>
-          <option value="habit">Habit Loop (picking up phone in bed)</option>
-        </select>
-
-        <label for="trigger">If…</label>
-        <input id="trigger" type="text" oninput="updatePlan()" value="I hesitate before starting a hard task" />
-
-        <label for="action">Then I will…</label>
-        <input id="action" type="text" oninput="updatePlan()" value="write the first rough sentence for 5 minutes" />
-
-        <div id="planOutput" class="output" aria-live="polite">“If I hesitate before starting a hard task, then I will write the first rough sentence for 5 minutes.”</div>
-        <div style="margin-top: 12px;">
-          <button type="button" class="btn btn-secondary" onclick="copyPlan(this)">Copy rule</button>
+      <!-- REAL INTERACTIVE STUDIO -->
+      <section id="studio" class="studio card" aria-label="Interactive Urge Pause and Focus Studio">
+        <div class="tabs" role="tablist">
+          <button type="button" role="tab" class="tab-btn active" id="tab-pause" onclick="switchTab('pause')" data-en="1. Urge Pause (10s)" data-zh="1. 冲动暂停 (10秒)">1. 冲动暂停 (10秒)</button>
+          <button type="button" role="tab" class="tab-btn" id="tab-focus" onclick="switchTab('focus')" data-en="2. Focus Timer" data-zh="2. 专注计时器">2. 专注计时器</button>
+          <button type="button" role="tab" class="tab-btn" id="tab-plan" onclick="switchTab('plan')" data-en="3. If–Then Builder" data-zh="3. 如果—那么计划">3. 如果—那么计划</button>
         </div>
+
+        <!-- TAB 1: 10s URGE PAUSE -->
+        <div id="panel-pause" class="panel active center-stage">
+          <div id="pauseStep1">
+            <div id="breathRing" class="breath-ring">
+              <div id="pauseCount" class="clock-num" style="color: var(--amber);">10</div>
+              <div id="breathPrompt" class="cue-label" data-en="Ready to pause" data-zh="准备开始">准备开始</div>
+            </div>
+            <p class="muted" style="max-width: 440px; margin: 0 auto 16px;" data-en="When your hand reaches for a distracting app, tap start. Ten calm seconds break the autopilot loop." data-zh="手又下意识伸向短视频或信息流时点这里。留出 10 秒安静呼吸，打断惯性动作。">手又下意识伸向短视频或信息流时点这里。留出 10 秒安静呼吸，打断惯性动作。</p>
+            <div class="cta-row" style="justify-content: center;">
+              <button type="button" id="pauseStartBtn" class="btn btn-amber" onclick="startPause()" data-en="Begin 10s Pause" data-zh="开始 10 秒呼吸">开始 10 秒呼吸</button>
+              <button type="button" class="btn btn-secondary" onclick="showPauseStep2()" data-en="Skip to next step" data-zh="跳过，直接选应对">跳过，直接选应对</button>
+            </div>
+          </div>
+
+          <div id="pauseStep2" style="display: none; text-align: left;">
+            <div class="eyebrow" data-en="Step 2 · Name the cue" data-zh="第 2 步 · 命名眼前的诱因">第 2 步 · 命名眼前的诱因</div>
+            <h2 style="margin-top: 6px;" data-en="What made you reach for your phone?" data-zh="此刻是什么让你想拿起手机？">此刻是什么让你想拿起手机？</h2>
+            <div class="chip-row" style="justify-content: flex-start;">
+              <button type="button" class="chip amber active" onclick="pickPauseCue('boredom', this)" data-en="Boredom" data-zh="无聊">无聊</button>
+              <button type="button" class="chip amber" onclick="pickPauseCue('avoidance', this)" data-en="Avoidance" data-zh="逃避难题">逃避难题</button>
+              <button type="button" class="chip amber" onclick="pickPauseCue('stress', this)" data-en="Stress" data-zh="压力焦虑">压力焦虑</button>
+              <button type="button" class="chip amber" onclick="pickPauseCue('fatigue', this)" data-en="Fatigue" data-zh="疲惫犯困">疲惫犯困</button>
+              <button type="button" class="chip amber" onclick="pickPauseCue('habit', this)" data-en="Habit Loop" data-zh="睡前惯性">睡前惯性</button>
+            </div>
+            <div id="pausePlanBox" class="result-box"></div>
+            <div class="cta-row">
+              <button type="button" class="btn btn-primary" onclick="launchResetFromPause()" data-en="Redirect &amp; Start 5m Reset" data-zh="放下手机 · 启动 5 分钟重置">放下手机 · 启动 5 分钟重置</button>
+              <button type="button" class="btn btn-secondary" onclick="recordPauseWin()" data-en="I redirected it" data-zh="我成功忍住了">我成功忍住了</button>
+              <button type="button" class="btn btn-subtle" onclick="resetPauseUI()" data-en="Pause again" data-zh="重新暂停">重新暂停</button>
+            </div>
+            <div id="pauseStatus" class="status-note" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <!-- TAB 2: WALL-CLOCK FOCUS TIMER -->
+        <div id="panel-focus" class="panel center-stage">
+          <div class="chip-row">
+            <button type="button" class="chip" data-mins="5" onclick="selectFocusMins(5, this)" data-en="5m Reset" data-zh="5 分钟重置">5 分钟重置</button>
+            <button type="button" class="chip active" data-mins="25" onclick="selectFocusMins(25, this)" data-en="25m Classic" data-zh="25 分钟专注">25 分钟专注</button>
+            <button type="button" class="chip" data-mins="50" onclick="selectFocusMins(50, this)" data-en="50m Deep" data-zh="50 分钟深度">50 分钟深度</button>
+          </div>
+          <div style="max-width: 420px; margin: 0 auto 8px;">
+            <input id="focusTaskInput" type="text" placeholder="这一时段只完成哪一件事？（可选）" aria-label="Focus task" />
+          </div>
+          <div id="focusClock" class="focus-clock">25:00</div>
+          <div class="cta-row" style="justify-content: center;">
+            <button type="button" id="focusToggleBtn" class="btn btn-primary" onclick="toggleFocusTimer()" data-en="Start Focus" data-zh="开始专注">开始专注</button>
+            <button type="button" class="btn btn-secondary" onclick="resetFocusTimer()" data-en="Reset" data-zh="重置">重置</button>
+          </div>
+          <div id="focusStatus" class="status-note" aria-live="polite"></div>
+          <p class="muted" style="margin-top: 12px;" data-en="Uses wall-clock time (Date.now) so switching tabs or locking your screen stays accurate." data-zh="基于真实墙钟时间计算，切走标签页或锁屏再回来依然准确，不上传任何数据。">基于真实墙钟时间计算，切走标签页或锁屏再回来依然准确，不上传任何数据。</p>
+        </div>
+
+        <!-- TAB 3: IF-THEN BUILDER -->
+        <div id="panel-plan" class="panel">
+          <p class="muted" style="margin-top: 0;" data-en="Pre-commit to one concrete replacement action before impulse hits. Saved only on your screen." data-zh="在冲动出现之前先定好一句替代动作，比临场硬扛意志力管用得多。">在冲动出现之前先定好一句替代动作，比临场硬扛意志力管用得多。</p>
+          <label for="cue" data-en="Trigger Cue" data-zh="诱因类型">诱因类型</label>
+          <select id="cue" onchange="applyCueTemplate()">
+            <option value="avoidance">逃避难题 / Avoidance</option>
+            <option value="boredom">无聊刷屏 / Boredom</option>
+            <option value="stress">压力焦虑 / Stress</option>
+            <option value="fatigue">午后疲惫 / Fatigue</option>
+            <option value="habit">睡前惯性 / Habit Loop</option>
+          </select>
+
+          <label for="trigger" data-en="If…" data-zh="如果……">如果……</label>
+          <input id="trigger" type="text" oninput="updatePlan()" value="我在开始难题前犹豫拖延" />
+
+          <label for="action" data-en="Then I will…" data-zh="那么我就……">那么我就……</label>
+          <input id="action" type="text" oninput="updatePlan()" value="先专注 5 分钟写下第一版草稿" />
+
+          <div id="planOutput" class="result-box" aria-live="polite"></div>
+          <div class="cta-row">
+            <button type="button" class="btn btn-secondary" onclick="copyPlan(this)" data-en="Copy rule" data-zh="复制这条法则">复制这条法则</button>
+            <button type="button" class="btn btn-primary" onclick="switchTab('focus')" data-en="Run 25m Focus Now" data-zh="立刻专注 25 分钟">立刻专注 25 分钟</button>
+          </div>
+        </div>
+
+        <div class="stats-line" id="sessionStats"></div>
       </section>
 
-      <section id="pricing" style="margin-top: 48px;" aria-labelledby="pricing-title">
-        <div class="eyebrow">Transparent Pricing</div>
-        <h2 id="pricing-title">Generous core free forever.</h2>
-        <p class="muted">Free includes 1 Anchor Goal, 3 Keystone Routines, unlimited 25m/50m/5m focus blocks, 3 If–Then plans, Urge Pause (14-day history), and Evening Reflection (7-day archive). Upgrade optionally for unlimited plans, 90m/Flow timers, Protected Rest Days, and 30/90-day insights.</p>
+      <!-- REAL IPHONE INTERRUPTION PROCESS -->
+      <section id="iphone-setup" class="card" style="margin-bottom: 36px;">
+        <div class="eyebrow" data-en="Real iPhone Phone-Interruption Flow" data-zh="真正在 iPhone 上截断刷手机的方法">真正在 iPhone 上截断刷手机的方法</div>
+        <h2 style="margin-top: 6px;" data-en="Set up the automatic pause in 60 seconds (no paid app needed)" data-zh="不用等 App 上架，60 秒在 iPhone 上配好自动截断">不用等 App 上架，60 秒在 iPhone 上配好自动截断</h2>
+        <ol class="steps">
+          <li data-en="Open Apple Shortcuts → Automation → tap + (New Automation)." data-zh="打开 iPhone 自带的「快捷指令」→ 底部「自动化」→ 点右上角「+」。">打开 iPhone 自带的「快捷指令」→ 底部「自动化」→ 点右上角「+」。</li>
+          <li data-en="Choose App → select TikTok, Instagram, Xiaohongshu, or Douyin → check “Is Opened” and “Run Immediately”." data-zh="选择「App」→ 勾选让你停不下来的应用（如抖音、小红书、Instagram、B 站）→ 选「打开时」和「立即运行」。">选择「App」→ 勾选让你停不下来的应用（如抖音、小红书、Instagram、B 站）→ 选「打开时」和「立即运行」。</li>
+          <li data-en="Add action “Open URLs” and paste the web pause link below (or steadfast://pause once the iOS app is installed)." data-zh="添加操作「打开 URL」，粘贴下面这个链接——以后每次点开那个 App，都会立刻先跳出 10 秒呼吸暂停（装上 iOS 版后可换成 steadfast://pause）：">添加操作「打开 URL」，粘贴下面这个链接——以后每次点开那个 App，都会立刻先跳出 10 秒呼吸暂停（装上 iOS 版后可换成 steadfast://pause）：</li>
+        </ol>
+        <div class="code-row">
+          <code id="shortcutUrl">https://xiaotongmk-web.github.io/steadfast-site/#studio</code>
+          <button type="button" class="btn btn-subtle" style="padding: 7px 14px; min-height: 36px; font-size: 13px;" onclick="copyShortcutUrl(this)" data-en="Copy URL" data-zh="复制链接">复制链接</button>
+        </div>
+        <div class="honesty-box" data-en="Honest note: A browser page cannot hard-lock other iOS apps, and STEADFAST V1 does not claim system-level blocking until Apple approves the Family Controls entitlement. The Shortcuts redirect above gives you real interruption friction today for free." data-zh="诚实说明：网页本身无法强行锁死其他 iOS App；在 Apple 批准 Family Controls 权限前，STEADFAST V1 也不承诺系统级硬锁屏。但上面的「快捷指令跳转」现在就能免费给你建立真实的截断摩擦。">诚实说明：网页本身无法强行锁死其他 iOS App；在 Apple 批准 Family Controls 权限前，STEADFAST V1 也不承诺系统级硬锁屏。但上面的「快捷指令跳转」现在就能免费给你建立真实的截断摩擦。</div>
+      </section>
+
+      <!-- PRICING -->
+      <section id="pricing" aria-labelledby="pricing-title">
+        <div class="eyebrow" data-en="Transparent Pricing (Planned for iOS App Store)" data-zh="透明定价（iOS App 正式版方案）">透明定价（iOS App 正式版方案）</div>
+        <h2 id="pricing-title" data-en="Web tool free forever. Generous iOS free core." data-zh="网页工具永久免费，iOS 核心功能同样永久免费。">网页工具永久免费，iOS 核心功能同样永久免费。</h2>
+        <p class="muted" data-en="Free iOS plan includes 1 Anchor Goal, 3 Keystone Routines, unlimited 25m/50m/5m focus blocks, 3 If–Then plans, Urge Pause (14-day history), and Evening Reflection (7-day archive). Optional Plus unlocks unlimited plans, 90m/Flow timers, Protected Rest Days, and 30/90-day insights." data-zh="iOS 永久免费版包含：1 个锚定目标、3 个关键习惯、无限 25/50/5 分钟专注、3 条应对计划、冲动暂停（14 天历史）与晚间复盘（7 天归档）。可选 Plus 解锁无限计划、90 分钟/心流模式、保护休息日与 30/90 天洞察。">iOS 永久免费版包含：1 个锚定目标、3 个关键习惯、无限 25/50/5 分钟专注、3 条应对计划、冲动暂停（14 天历史）与晚间复盘（7 天归档）。可选 Plus 解锁无限计划、90 分钟/心流模式、保护休息日与 30/90 天洞察。</p>
         <div class="pricing-grid">
           <div class="card">
-            <div class="eyebrow">Annual · 14-Day Trial</div>
+            <div class="eyebrow" data-en="Annual · 14-Day Trial" data-zh="年度订阅 · 14 天免费试用">年度订阅 · 14 天免费试用</div>
             <div class="price-val">$39.99 / yr</div>
-            <div class="muted">14-day free trial for eligible new subscribers, then renews yearly unless canceled in Apple Account settings.</div>
+            <div class="muted" data-en="14-day free trial for eligible new subscribers, cancel anytime in Apple Account settings." data-zh="符合条件的新用户享 14 天免费试用，随时在 Apple 账户设置取消。">符合条件的新用户享 14 天免费试用，随时在 Apple 账户设置取消。</div>
           </div>
           <div class="card">
-            <div class="eyebrow">Monthly</div>
+            <div class="eyebrow" data-en="Monthly" data-zh="月度订阅">月度订阅</div>
             <div class="price-val">$6.99 / mo</div>
-            <div class="muted">Flexible monthly billing. Cancel anytime with zero lock-in.</div>
+            <div class="muted" data-en="Flexible monthly billing with zero lock-in." data-zh="按月计费，随时可取消。">按月计费，随时可取消。</div>
           </div>
           <div class="card">
-            <div class="eyebrow">Lifetime</div>
+            <div class="eyebrow" data-en="Lifetime" data-zh="终身买断">终身买断</div>
             <div class="price-val">$89.99</div>
-            <div class="muted">One-time purchase. Permanent Plus access, no renewals.</div>
+            <div class="muted" data-en="One-time purchase. Permanent Plus access, no renewals." data-zh="一次性买断，无自动续费。">一次性买断，无自动续费。</div>
           </div>
         </div>
       </section>
 
-      <section id="zh" lang="zh-Hans" class="zh-divider" aria-labelledby="zh-title">
-        <div class="eyebrow">iOS 17+ · 本地优先 · 无需账号</div>
-        <h2 id="zh-title">STEADFAST 笃行 — 守住对自己的承诺</h2>
-        <p class="lead">硬拦截让人反感，打卡断更令人挫败。STEADFAST 笃行将深度专注、灵活习惯与基于心理学的“如果—那么”应对计划融为一体，在安静、私密的本机空间里帮助你找回注意力。</p>
-        <div class="grid">
-          <article class="card">
-            <h3>冲动暂停</h3>
-            <p>冲动来袭时先留出 10 秒呼吸暂停，命名诱因（无聊、压力、逃避、疲惫），立刻启动匹配的应对计划。</p>
-          </article>
-          <article class="card">
-            <h3>墙钟专注</h3>
-            <p>支持 25 / 50 / 90 分钟专注、5 分钟重置与开放心流模式，关联锚定目标，切后台与锁屏依然精准。</p>
-          </article>
-          <article class="card">
-            <h3>原生隐私</h3>
-            <p>无需注册登录、零广告、零第三方追踪 SDK，不把敏感记录上传至云端 AI。免费版亦可随时导出 JSON/CSV 或清空全部数据。</p>
-          </article>
+      <!-- WORKING BETA CTA -->
+      <section class="beta-banner">
+        <div class="eyebrow" data-en="Early Access · TestFlight" data-zh="首批内测招募 · TestFlight">首批内测招募 · TestFlight</div>
+        <h2 style="margin-top: 6px;" data-en="Want the full native iOS app?" data-zh="想第一时间用上原生 iOS 完整版？">想第一时间用上原生 iOS 完整版？</h2>
+        <p class="muted" style="max-width: 600px; margin: 0 0 18px;" data-en="STEADFAST iOS is currently in pre-launch preparation (zero accounts, zero ads, SwiftData local storage). Email to join the first 20 TestFlight testers or send feedback on this web tool." data-zh="STEADFAST 原生 iOS 版已完成核心开发与测试（零账号、零广告、纯本机 SwiftData 存储），目前正在准备首批 TestFlight 内测。发一封简短邮件即可报名，也可以直接告诉我们网页版哪里需要改。">STEADFAST 原生 iOS 版已完成核心开发与测试（零账号、零广告、纯本机 SwiftData 存储），目前正在准备首批 TestFlight 内测。发一封简短邮件即可报名，也可以直接告诉我们网页版哪里需要改。</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="mailto:xiaotongmk@gmail.com?subject=STEADFAST%20Beta%20Access&amp;body=Hi%2C%20I%20would%20like%20to%20join%20the%20STEADFAST%20iOS%20beta." data-en="Email xiaotongmk@gmail.com to Join" data-zh="发邮件至 xiaotongmk@gmail.com 报名内测">发邮件至 xiaotongmk@gmail.com 报名内测</a>
+          <a class="btn btn-secondary" href="privacy.html" data-en="Read Privacy Policy" data-zh="查看隐私政策">查看隐私政策</a>
         </div>
-        <p class="muted">永久免费版包含 1 个锚定目标、3 个关键习惯、无限 25/50/5 分钟专注时段、3 条应对计划、冲动记录（14 天历史）与晚间复盘（7 天归档）。可选 Plus 方案：年度 $39.99（符合条件的新用户享 14 天免费试用）、月度 $6.99 或终身买断 $89.99（具体金额以 App Store 地区结算为准）。</p>
-        <p style="margin-top: 16px;">
-          <a href="privacy.html#zh-hans">查看中文隐私政策</a> · <a href="support.html#zh-hans">查看中文支持与常见问题</a>
-        </p>
       </section>
     </main>
 
     <footer>
-      <span>© 2026 STEADFAST</span>
+      <span>© 2026 STEADFAST · <a href="mailto:xiaotongmk@gmail.com">xiaotongmk@gmail.com</a></span>
       <div style="display:flex; flex-wrap:wrap; gap:18px;">
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="support.html">Support</a>
-        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms (Apple EULA)</a>
+        <a href="privacy.html" data-en="Privacy Policy" data-zh="隐私政策">隐私政策</a>
+        <a href="support.html" data-en="Support" data-zh="支持与 FAQ">支持与 FAQ</a>
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" data-en="Terms (Apple EULA)" data-zh="使用条款 (Apple EULA)">使用条款 (Apple EULA)</a>
       </div>
     </footer>
   </div>
+
   <script>
+    let lang = "zh";
+    let sessionPausesDone = 0;
+    let sessionFocusMinsDone = 0;
+
     const TPLS = {
-      avoidance: ["I hesitate before starting a hard task", "write the first rough sentence for 5 minutes"],
-      boredom: ["I reach for a feed between tasks", "stand up, drink water, and look outside for 2 minutes"],
-      stress: ["messages pile up and I feel scattered", "take 6 slow breaths and write one priority on paper"],
-      fatigue: ["my focus drops in the afternoon", "take a 10-minute walk without headphones"],
-      habit: ["I pick up my phone in bed", "place it face down across the room and read 10 pages"]
+      zh: {
+        avoidance: ["我在开始难题前犹豫拖延", "先专注 5 分钟写下第一版草稿"],
+        boredom: ["我在任务间隙伸手打开信息流", "起身喝口水，望向窗外 2 分钟"],
+        stress: ["我被消息压得喘不过气", "慢呼吸 6 次，在纸上只写 1 件要紧事"],
+        fatigue: ["我在午后注意力明显下降", "不戴耳机出去走 10 分钟"],
+        habit: ["我在床上又拿起了手机", "把手机屏幕朝下放远，改翻开一本书"]
+      },
+      en: {
+        avoidance: ["I hesitate before starting a hard task", "write the first rough sentence for 5 minutes"],
+        boredom: ["I reach for a feed between tasks", "stand up, drink water, and look outside for 2 minutes"],
+        stress: ["messages pile up and I feel scattered", "take 6 slow breaths and write one priority on paper"],
+        fatigue: ["my focus drops in the afternoon", "take a 10-minute walk without headphones"],
+        habit: ["I pick up my phone in bed", "place it face down across the room and read 10 pages"]
+      }
     };
+
+    let selectedPauseCue = "boredom";
+    let pauseTimer = null;
+    let pauseEnd = 0;
+
+    let focusPresetMins = 25;
+    let focusAccumSecs = 0;
+    let focusResumedAt = null;
+    let focusRunning = false;
+    let focusTick = null;
+
+    function t(zh, en) { return lang === "zh" ? zh : en; }
+
+    function toggleLang() {
+      lang = lang === "zh" ? "en" : "zh";
+      document.documentElement.lang = lang === "zh" ? "zh-Hans" : "en";
+      document.getElementById("langToggle").textContent = lang === "zh" ? "EN" : "中文";
+      document.querySelectorAll("[data-en][data-zh]").forEach(el => {
+        el.textContent = el.getAttribute(lang === "zh" ? "data-zh" : "data-en");
+      });
+      document.getElementById("focusTaskInput").placeholder = t(
+        "这一时段只完成哪一件事？（可选）",
+        "One thing you will finish this block (optional)"
+      );
+      applyCueTemplate();
+      renderPausePlan();
+      renderStats();
+      updateFocusBtnText();
+    }
+
+    function switchTab(name) {
+      ["pause", "focus", "plan"].forEach(k => {
+        document.getElementById("tab-" + k).classList.toggle("active", k === name);
+        document.getElementById("panel-" + k).classList.toggle("active", k === name);
+      });
+    }
+
+    function openAndStartPause() {
+      document.getElementById("studio").scrollIntoView({ behavior: "smooth" });
+      switchTab("pause");
+      startPause();
+    }
+
+    function startPause() {
+      clearInterval(pauseTimer);
+      document.getElementById("pauseStep1").style.display = "block";
+      document.getElementById("pauseStep2").style.display = "none";
+      const ring = document.getElementById("breathRing");
+      const btn = document.getElementById("pauseStartBtn");
+      btn.disabled = true;
+      ring.classList.add("expand");
+      pauseEnd = Date.now() + 10000;
+      tickPause();
+      pauseTimer = setInterval(tickPause, 200);
+    }
+
+    function tickPause() {
+      const rem = Math.max(0, Math.ceil((pauseEnd - Date.now()) / 1000));
+      document.getElementById("pauseCount").textContent = rem;
+      document.getElementById("breathPrompt").textContent = rem > 5 ? t("缓慢吸气", "Inhale slowly") : t("缓慢呼气", "Exhale slowly");
+      if (rem === 4) {
+        document.getElementById("breathRing").classList.remove("expand");
+      }
+      if (rem <= 0) {
+        clearInterval(pauseTimer);
+        document.getElementById("pauseStartBtn").disabled = false;
+        showPauseStep2();
+      }
+    }
+
+    function showPauseStep2() {
+      clearInterval(pauseTimer);
+      document.getElementById("pauseStartBtn").disabled = false;
+      document.getElementById("pauseStep1").style.display = "none";
+      document.getElementById("pauseStep2").style.display = "block";
+      document.getElementById("pauseStatus").textContent = "";
+      renderPausePlan();
+    }
+
+    function pickPauseCue(cue, btn) {
+      selectedPauseCue = cue;
+      btn.parentElement.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+      btn.classList.add("active");
+      renderPausePlan();
+    }
+
+    function renderPausePlan() {
+      const pair = TPLS[lang][selectedPauseCue];
+      document.getElementById("pausePlanBox").textContent = lang === "zh"
+        ? `“如果${pair[0]}，那么我就${pair[1]}。”`
+        : `“If ${pair[0]}, then I will ${pair[1]}.”`;
+    }
+
+    function recordPauseWin() {
+      sessionPausesDone += 1;
+      document.getElementById("pauseStatus").textContent = t(
+        "已记录 1 次成功暂停。把手机扣下，回到你原本要做的事吧。",
+        "Logged 1 redirected urge. Set your phone down and return to what matters."
+      );
+      renderStats();
+    }
+
+    function launchResetFromPause() {
+      sessionPausesDone += 1;
+      renderStats();
+      switchTab("focus");
+      const resetChip = document.querySelector('#panel-focus .chip[data-mins="5"]');
+      selectFocusMins(5, resetChip);
+      if (!focusRunning) toggleFocusTimer();
+    }
+
+    function resetPauseUI() {
+      clearInterval(pauseTimer);
+      document.getElementById("breathRing").classList.remove("expand");
+      document.getElementById("pauseCount").textContent = "10";
+      document.getElementById("breathPrompt").textContent = t("准备开始", "Ready to pause");
+      document.getElementById("pauseStartBtn").disabled = false;
+      document.getElementById("pauseStep1").style.display = "block";
+      document.getElementById("pauseStep2").style.display = "none";
+    }
+
+    function formatClock(secs) {
+      const c = Math.max(0, Math.floor(secs));
+      const m = Math.floor(c / 60);
+      const s = c % 60;
+      return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+    }
+
+    function currentElapsedSecs() {
+      if (!focusRunning || focusResumedAt === null) return focusAccumSecs;
+      return focusAccumSecs + Math.max(0, Math.floor((Date.now() - focusResumedAt) / 1000));
+    }
+
+    function selectFocusMins(mins, btn) {
+      if (focusRunning) resetFocusTimer();
+      focusPresetMins = mins;
+      document.querySelectorAll("#panel-focus .chip").forEach(c => c.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      document.getElementById("focusClock").textContent = formatClock(mins * 60);
+      document.getElementById("focusStatus").textContent = "";
+    }
+
+    function updateFocusBtnText() {
+      const btn = document.getElementById("focusToggleBtn");
+      if (focusRunning) {
+        btn.textContent = t("暂停", "Pause");
+      } else if (focusAccumSecs > 0) {
+        btn.textContent = t("继续专注", "Resume");
+      } else {
+        btn.textContent = t("开始专注", "Start Focus");
+      }
+    }
+
+    function toggleFocusTimer() {
+      if (focusRunning) {
+        focusAccumSecs = currentElapsedSecs();
+        focusResumedAt = null;
+        focusRunning = false;
+        clearInterval(focusTick);
+        document.getElementById("focusStatus").textContent = t("已暂停。", "Paused.");
+      } else {
+        focusRunning = true;
+        focusResumedAt = Date.now();
+        document.getElementById("focusStatus").textContent = t("专注进行中——可以安心把屏幕扣下。", "Focusing — feel free to put your phone face down.");
+        clearInterval(focusTick);
+        focusTick = setInterval(renderFocusClock, 250);
+        renderFocusClock();
+      }
+      updateFocusBtnText();
+    }
+
+    function renderFocusClock() {
+      const planned = focusPresetMins * 60;
+      const elapsed = currentElapsedSecs();
+      const rem = Math.max(0, planned - elapsed);
+      document.getElementById("focusClock").textContent = formatClock(rem);
+      if (rem <= 0) {
+        clearInterval(focusTick);
+        focusRunning = false;
+        focusResumedAt = null;
+        focusAccumSecs = 0;
+        sessionFocusMinsDone += focusPresetMins;
+        document.getElementById("focusStatus").textContent = t(
+          `完成！刚刚守住了 ${focusPresetMins} 分钟深度专注。`,
+          `Complete! You protected ${focusPresetMins} minutes of deep focus.`
+        );
+        updateFocusBtnText();
+        renderStats();
+      }
+    }
+
+    function resetFocusTimer() {
+      clearInterval(focusTick);
+      focusRunning = false;
+      focusResumedAt = null;
+      focusAccumSecs = 0;
+      document.getElementById("focusClock").textContent = formatClock(focusPresetMins * 60);
+      document.getElementById("focusStatus").textContent = "";
+      updateFocusBtnText();
+    }
+
     function applyCueTemplate() {
-      const pair = TPLS[document.getElementById('cue').value];
-      document.getElementById('trigger').value = pair[0];
-      document.getElementById('action').value = pair[1];
+      const pair = TPLS[lang][document.getElementById("cue").value];
+      document.getElementById("trigger").value = pair[0];
+      document.getElementById("action").value = pair[1];
       updatePlan();
     }
+
     function updatePlan() {
-      const t = document.getElementById('trigger').value.trim() || '...';
-      const a = document.getElementById('action').value.trim() || '...';
-      document.getElementById('planOutput').textContent = `“If ${t}, then I will ${a}.”`;
+      const tr = document.getElementById("trigger").value.trim() || "...";
+      const ac = document.getElementById("action").value.trim() || "...";
+      document.getElementById("planOutput").textContent = lang === "zh"
+        ? `“如果${tr}，那么我就${ac}。”`
+        : `“If ${tr}, then I will ${ac}.”`;
     }
+
+    function copyText(text, btn, doneLabel, resetLabel) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => {});
+      }
+      btn.textContent = doneLabel;
+      setTimeout(() => { btn.textContent = resetLabel; }, 1500);
+    }
+
     function copyPlan(btn) {
-      const txt = document.getElementById('planOutput').textContent;
-      if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
-      btn.textContent = 'Copied';
-      setTimeout(() => { btn.textContent = 'Copy rule'; }, 1500);
+      copyText(document.getElementById("planOutput").textContent, btn, t("已复制", "Copied"), t("复制这条法则", "Copy rule"));
     }
+
+    function copyShortcutUrl(btn) {
+      copyText(document.getElementById("shortcutUrl").textContent, btn, t("已复制", "Copied"), t("复制链接", "Copy URL"));
+    }
+
+    function renderStats() {
+      document.getElementById("sessionStats").textContent = t(
+        `本次页面练习（仅保留在当前浏览器）：已暂停冲动 ${sessionPausesDone} 次 · 已完成专注 ${sessionFocusMinsDone} 分钟`,
+        `This session (browser only): ${sessionPausesDone} urges paused · ${sessionFocusMinsDone} focus min completed`
+      );
+    }
+
+    // Initialize initial UI
+    updatePlan();
+    renderPausePlan();
+    renderStats();
   </script>
 </body>
 </html>
